@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toni Muñoz · Educació & Tecnologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0f0e0d;
+  --paper:#f5f0e8;
+  --paper2:#ede8df;
+  --red:#c0392b;
+  --teal:#0d7a6b;
+  --gold:#e8960c;
+  --blue:#1a5fa3;
+  --purple:#7b2d8b;
+  --green:#1e8449;
+  --muted:#8a7f74;
+  --white:#fff;
+  --shadow:0 2px 20px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 48px rgba(0,0,0,0.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:var(--muted);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1rem 3vw;background:rgba(245,240,232,0.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,0.07)}
+.logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:400;background:var(--paper);flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--ink);text-decoration:none}
+.close-btn{position:absolute;top:1.5rem;right:2rem;font-size:2rem;cursor:pointer;background:none;border:none;color:var(--ink)}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem 3rem 5rem 6vw;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);padding:.35rem 1rem;border-radius:2rem;width:fit-content;margin-bottom:1.8rem;animation:fadeUp .8s ease both}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,5.5vw,5.5rem);font-weight:900;line-height:.92;letter-spacing:-.03em;margin-bottom:1.6rem;animation:fadeUp .8s .1s ease both}
+.hero-title em{font-style:italic;color:var(--teal)}
+.hero-title .r{display:block;color:var(--red)}
+.hero-sub{font-size:1rem;line-height:1.78;color:var(--muted);max-width:420px;font-weight:300;margin-bottom:2.5rem;animation:fadeUp .8s .2s ease both}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s .3s ease both}
+.btn-dark{background:var(--ink);color:var(--paper);padding:.9rem 2.2rem;border-radius:2rem;font-size:.88rem;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s;display:inline-block}
+.btn-dark:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.2)}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink);padding:.9rem 2.2rem;border-radius:2rem;font-size:.88rem;font-weight:600;text-decoration:none;transition:background .2s,color .2s;display:inline-block}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.hero-right{position:relative;overflow:hidden;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.hero-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 50%,rgba(13,122,107,.35) 0%,transparent 65%),radial-gradient(ellipse at 70% 20%,rgba(192,57,43,.2) 0%,transparent 50%)}
+.avatar-wrap{width:min(300px,68%);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;border:4px solid rgba(255,255,255,0.12);box-shadow:0 0 0 20px rgba(255,255,255,0.04);animation:scaleIn 1s ease both}
+.avatar-initials{font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;color:rgba(255,255,255,.9);line-height:1}
+.avatar-label{font-size:.72rem;font-weight:500;color:rgba(255,255,255,.5);margin-top:.5rem;letter-spacing:.1em;text-transform:uppercase}
+.hero-dots{position:absolute;bottom:2.5rem;left:3rem;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;opacity:.12}
+.hero-dots span{width:4px;height:4px;background:#fff;border-radius:50%;display:block}
+
+/* STATS BAR */
+.stats-bar{background:var(--ink);padding:2rem 6vw;display:flex;justify-content:center;gap:4rem;flex-wrap:wrap}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;line-height:1}
+.stat-label{font-size:.7rem;color:rgba(245,240,232,.5);font-weight:500;letter-spacing:.06em;margin-top:.2rem}
+
+/* ABOUT */
+#about{padding:7rem 6vw;background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+#about::before{content:'';position:absolute;top:-100px;right:-100px;width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,rgba(13,122,107,.2),transparent 70%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;position:relative;z-index:1}
+.section-tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .9rem;border-radius:2rem;margin-bottom:1.4rem}
+.tag-teal{color:var(--teal);border:1px solid rgba(13,122,107,.4)}
+.tag-red{color:var(--red);border:1px solid rgba(192,57,43,.4)}
+.about-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,3rem);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.4rem}
+.about-title em{font-style:italic;color:var(--teal)}
+.about-text{font-size:.95rem;line-height:1.82;color:rgba(245,240,232,.68);font-weight:300;margin-bottom:1rem}
+.skills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.skill{padding:.38rem .9rem;border-radius:2rem;font-size:.75rem;font-weight:600;border:1px solid rgba(245,240,232,.18);color:rgba(245,240,232,.75);transition:border-color .2s,color .2s;cursor:default}
+.skill:hover{border-color:var(--teal);color:var(--teal)}
+.about-cards{display:flex;flex-direction:column;gap:1rem}
+.acard{background:rgba(245,240,232,.05);border:1px solid rgba(245,240,232,.1);border-radius:1.2rem;padding:1.8rem}
+.acard-icon{font-size:2rem;margin-bottom:.9rem}
+.acard h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:.6rem}
+.acard p{font-size:.87rem;line-height:1.72;color:rgba(245,240,232,.6)}
+
+/* PROJECTS */
+#projects{padding:7rem 6vw;background:var(--paper)}
+.sec-head{text-align:center;margin-bottom:4rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.8vw,3.4rem);font-weight:900;line-height:1;letter-spacing:-.03em}
+.sec-title em{font-style:italic;color:var(--teal)}
+.sec-sub{margin-top:1rem;font-size:.96rem;color:var(--muted);max-width:480px;margin-left:auto;margin-right:auto;line-height:1.72;font-weight:300}
+.filter-bar{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.fbtn{padding:.45rem 1.2rem;border-radius:2rem;font-size:.78rem;font-weight:600;border:1.5px solid var(--paper2);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.fbtn.active,.fbtn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{border-radius:1.4rem;overflow:hidden;background:var(--white);box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;position:relative}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.card.big{grid-column:span 2}
+.thumb{position:relative;height:200px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card.big .thumb{height:260px}
+.thumb-bg{position:absolute;inset:0;transition:transform .4s ease}
+.card:hover .thumb-bg{transform:scale(1.06)}
+.thumb-icon{position:relative;z-index:1;font-size:4rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+.card.big .thumb-icon{font-size:4.8rem}
+.badge{position:absolute;top:.9rem;right:.9rem;z-index:2;font-size:.63rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.28rem .75rem;border-radius:2rem;backdrop-filter:blur(8px)}
+.b-prof{background:rgba(13,122,107,.9);color:#fff}
+.b-alum{background:rgba(26,95,163,.9);color:#fff}
+.b-joc{background:rgba(192,57,43,.9);color:#fff}
+.b-nadal{background:rgba(123,45,139,.9);color:#fff}
+.cbody{padding:1.4rem;flex:1;display:flex;flex-direction:column}
+.techs{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.7rem}
+.tech{font-size:.63rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.18rem .55rem;border-radius:.3rem;background:var(--paper);color:var(--muted)}
+.cname{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:.45rem;letter-spacing:-.01em}
+.card.big .cname{font-size:1.55rem}
+.cdesc{font-size:.86rem;line-height:1.65;color:var(--muted);flex:1;margin-bottom:1.1rem}
+.clink{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--ink);text-decoration:none;transition:gap .2s}
+.clink:hover{gap:.7rem}
+.clink svg{width:13px;height:13px}
+
+/* GITHUB */
+#gh{background:var(--ink);padding:5rem 6vw;text-align:center;color:var(--paper)}
+.gh-box{max-width:640px;margin:0 auto;border:1px solid rgba(245,240,232,.1);border-radius:2rem;padding:3rem}
+.gh-icon{font-size:3rem;margin-bottom:1.5rem}
+.gh-box h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:1rem}
+.gh-box p{font-size:.93rem;color:rgba(245,240,232,.62);line-height:1.78;margin-bottom:2rem}
+.gh-link{display:inline-flex;align-items:center;gap:.6rem;background:var(--paper);color:var(--ink);padding:.9rem 2.2rem;border-radius:2rem;font-size:.88rem;font-weight:700;text-decoration:none;transition:transform .2s}
+.gh-link:hover{transform:translateY(-2px)}
+
+/* PHOTO TIP */
+#tip{background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);padding:5rem 6vw;color:#fff}
+.tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;max-width:1100px;margin:0 auto}
+.tip-eyebrow{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.3);padding:.3rem .9rem;border-radius:2rem;margin-bottom:1.4rem}
+.tip-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;margin-bottom:1.4rem;line-height:1.1}
+.tip-text{font-size:.93rem;line-height:1.8;color:rgba(255,255,255,.78)}
+.tip-steps{list-style:none;display:flex;flex-direction:column;gap:1rem}
+.tip-steps li{display:flex;align-items:flex-start;gap:.9rem;font-size:.9rem;line-height:1.65;color:rgba(255,255,255,.84)}
+.tn{min-width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:.15rem}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(245,240,232,.4);padding:2rem 6vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem}
+footer a{color:rgba(245,240,232,.6);text-decoration:none}
+footer a:hover{color:var(--paper)}
+
+/* REVEAL */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  #hero{grid-template-columns:1fr}
+  .hero-right{min-height:42vh}
+  .hero-left{padding:7rem 2rem 3rem}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .grid{grid-template-columns:1fr 1fr}
+  .card.big{grid-column:span 2}
+  .tip-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  nav{padding:.9rem 1.2rem}
+  .hero-left{padding:6rem 1.2rem 2rem}
+  .hero-title{font-size:2.8rem}
+  .stats-bar{gap:2rem;padding:2rem 1.5rem}
+  #about,#projects,#gh,#tip{padding:4rem 1.2rem}
+  .grid{grid-template-columns:1fr}
+  .card.big{grid-column:span 1}
+  .card.big .thumb{height:200px}
+  .about-grid{gap:2rem}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Toni<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mi</a></li>
+    <li><a href="#projects">Projectes</a></li>
+    <li><a href="#gh">GitHub</a></li>
+    <li><a href="#tip">La teva foto</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mob">
+  <button class="close-btn" onclick="toggleMenu()">✕</button>
+  <a href="#about" onclick="toggleMenu()">Sobre mi</a>
+  <a href="#projects" onclick="toggleMenu()">Projectes</a>
+  <a href="#gh" onclick="toggleMenu()">GitHub</a>
+  <a href="#tip" onclick="toggleMenu()">La teva foto</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">🎓 Educació · Tecnologia · Creativitat</div>
+    <h1 class="hero-title">
+      Toni<br><em>Muñoz</em><br>
+      <span class="r">Docent &<br>Creador</span>
+    </h1>
+    <p class="hero-sub">Professor apassionat per la tecnologia educativa. Creo eines digitals per transformar l'aula: gestors de notes, escape rooms en temps real, simuladors i jocs interactius.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-dark">Veure projectes</a>
+      <a href="#about" class="btn-ghost">Qui soc</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="avatar-wrap">
+      <span class="avatar-initials">TM</span>
+      <span class="avatar-label">Afegeix la teva foto</span>
+    </div>
+    <div class="hero-dots">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div style="text-align:center">
+    <div class="stat-num" style="color:var(--paper)">11</div>
+    <div class="stat-label">Projectes</div>
+  </div>
+  <div style="text-align:center">
+    <div class="stat-num" style="color:var(--teal)">3+</div>
+    <div class="stat-label">Tecnologies</div>
+  </div>
+  <div style="text-align:center">
+    <div class="stat-num" style="color:var(--paper)">∞</div>
+    <div class="stat-label">Alumnes impactats</div>
+  </div>
+  <div style="text-align:center">
+    <div class="stat-num" style="color:var(--gold)">100%</div>
+    <div class="stat-label">Passió docent</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <span class="section-tag tag-teal">Qui soc</span>
+      <h2 class="about-title">Professor que<br><em>programa</em><br>el futur</h2>
+      <p class="about-text">Soc en Toni Muñoz, docent amb una passió especial per convertir la tecnologia en una eina pedagògica poderosa. He creat un ecosistema complet d'aplicacions educatives per a alumnes i professors de l'ESO i Batxillerat.</p>
+      <p class="about-text">Des de gestors d'avaluació amb integració de Google Classroom, fins a escape rooms multijugador en temps real via Firebase o simuladors de fútbol manager: cada projecte neix d'una necessitat real a l'aula.</p>
+      <div class="skills">
+        <span class="skill">JavaScript</span>
+        <span class="skill">TypeScript</span>
+        <span class="skill">HTML · CSS</span>
+        <span class="skill">Firebase</span>
+        <span class="skill">Google Classroom API</span>
+        <span class="skill">Vercel</span>
+        <span class="skill">Gamificació</span>
+        <span class="skill">UX Educatiu</span>
+      </div>
+    </div>
+    <div class="about-cards reveal">
+      <div class="acard">
+        <div class="acard-icon">👨‍🏫</div>
+        <h3>Per als professors</h3>
+        <p>Avaluaci, Notia i Escape Class han nascut per simplificar la gestió de l'aula, automatitzar comentaris i convertir les classes en aventures.</p>
+      </div>
+      <div class="acard">
+        <div class="acard-icon">🎮</div>
+        <h3>Per als alumnes</h3>
+        <p>Jocs, simuladors i reptes interactius que converteixen l'aprenentatge en una experiència memorable i motivadora.</p>
+      </div>
+      <div class="acard">
+        <div class="acard-icon">🚀</div>
+        <h3>Sempre en evolució</h3>
+        <p>Actualitzacions constants. La tecnologia educativa avança i jo avanço amb ella — nous projectes sempre en camí.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-head reveal">
+    <span class="section-tag tag-red">Portafoli</span>
+    <h2 class="sec-title">Els meus <em>projectes</em></h2>
+    <p class="sec-sub">Eines educatives construïdes amb codi, creativitat i moltes hores de passió docent</p>
+  </div>
+
+  <div class="filter-bar reveal">
+    <button class="fbtn active" onclick="filter('all',this)">Tots</button>
+    <button class="fbtn" onclick="filter('prof',this)">👨‍🏫 Professors</button>
+    <button class="fbtn" onclick="filter('alum',this)">🎓 Alumnes</button>
+    <button class="fbtn" onclick="filter('joc',this)">🎮 Jocs</button>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- AVALUACI · featured -->
+    <div class="card big reveal" data-c="prof">
+      <div class="thumb">
+        <div class="thumb-bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)"></div>
+        <div style="position:relative;z-index:1;display:flex;align-items:center;gap:1.4rem">
+          <span class="thumb-icon">📊</span>
+          <div style="color:#fff">
+            <div style="font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;line-height:1">Mini Gestor</div>
+            <div style="font-size:.9rem;opacity:.65;margin-top:.2rem">de Notes · Avaluaci</div>
+          </div>
+        </div>
+      </div>
+      <span class="badge b-prof">Professors</span>
+      <div class="cbody">
+        <div class="techs">
+          <span class="tech">JavaScript</span><span class="tech">Firebase</span><span class="tech">Google Classroom</span>
+        </div>
+        <h3 class="cname">Avaluaci — Gestor de Classes</h3>
+        <p class="cdesc">Plataforma completa d'avaluació: crea classes, afegeix alumnes, defineix activitats i gestiona notes. Importació des de Google Classroom i fitxers Excel. Login amb Google, gestió de trimestres i exportació de graelles. L'eina definitiva del docent modern.</p>
+        <a href="https://avaluaci.vercel.app/" target="_blank" class="clink">Explorar projecte <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3v6"/></svg></a>
+      </div>
+    </div>
+
+    <!-- NOTIA -->
+    <div class="card reveal" data-c="prof">
+      <div class="thumb">
+        <div class="thumb-bg" style="background:linear-gradient(135deg,#0d7a6b,#085e52)"></div>
+        <span class="thumb-icon">💬</span>
+      </div>
+      <span class="badge b-prof">Professors</span>
+      <div class="cbody">
+        <div class="techs">
+          <span class="tech">JavaScript</span><span class="tech">Google API</span><span class="tech">PWA</span>
+        </div>
+        <h3 class="cname">Notia</h3>
+        <p class="cdesc">Gestor intel·ligent de butlletins i comentaris d'avaluació. Genera, edita i exporta comentaris personalitzats per a cada alumne. Integrat amb Google Classroom. La solució per als butlletins de notes.</p>
+        <a href="https://comentaris.vercel.app/" target="_blank" class="clink">Explorar projecte <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3v6"/></svg></a>
+      </div>
+    </div>
+
+    <!-- ESCAPE CLASS · featured -->
+    <div class="card big reveal" data-c="alum">
+      <div class="thumb">
+        <div class="thumb-bg" style="background:linear-gradient(135deg,#1a0533,#2d1b69,#11998e)"></div>
+        <div style="position:relative;z-index:1;display:flex;align-items:center;gap:1.4rem">
+          <span class="thumb-icon">🔐</span>
+          <div style="color:#fff">
+            <div style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;line-height:1">ESCAPE CLASS</div>
+            <div style="font-size:.85rem;opacity:.65;margin-top:.2rem">12 aventures · Firebase · QR · Temps real</div>
+          </div>
+        </div>
+      </div>
+      <span class="badge b-alum">Alumnes</span>
+      <div class="cbody">
+        <div class="techs">
+          <span class="tech">HTML</span><span class="tech">Firebase</span><span class="tech">Multidispositiu</span><span class="tech">QR</span>
+        </div>
+        <h3 class="cname">Escape de la Sala</h3>
+        <p class="cdesc">Escape room educatiu multidispositiu amb 12 aventures úniques: nau espacial, museu maleït, tren sense frens, búnquer post-apocalíptic, pirates, castell encantat... El professor gestiona des del projector, els alumnes juguen des del mòbil en temps real. Connexió per QR instantània.</p>
+        <a href="https://escapadelasala.vercel.app/" target="_blank" class="clink">Explorar projecte <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3v6"/></svg></a>
+      </div>
+    </div>
+
+    <!-- JOC PAU -->
+    <div class="card reveal" data-c="alum">
+      <div class="thumb">
+        <div class="thumb-bg" style="background:linear-gradient(135deg,#1e3c72,#2a5298)"></div>
+        <span class="thumb-icon">🧠</span>
+      </div>
+      <span class="badge b-alum">Alumnes · Batxillerat</span>
+      <div class="cbody">
+        <div class="techs">
+          <span class="tech">JavaScript</span><span class="tech">PAU</span><span class="tech">Batxillerat</span>
+        </div>
+        <h3 class="cname">Joc PAU</h3>
+        <p class="cdesc">Practica per les proves d'accés universitari amb reptes interactius per 10 matèries: Empresa, Català, Castellà, Anglès, Matemàtiques, Física, Química, Biologia, Història i Filosofia. Repassa mentre jugues.</p>
+        <a href="https://joc-theta.vercel.app/" target="_blank" class="clink">Explorar projecte <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3v6"/></svg></a>
+      </div>
+    </div>
+
+    <!-- PIZZACLICKER -->
+    <div class="card reveal" data-c="joc">
+      <div class="thumb">
+        <div class="thumb-bg" style="background:linear-gradient(135deg,#7f0000,#c0392b,#e74c3c)"></div>
+        <span class="thumb-icon">🍕</span>
+      </div>
+      <span class="badge b-joc">Joc</span>
+      <div class="cbody">
+        <div class="techs">
+          <span class="tech">JavaScript</span><span class="tech">Cloud Save</span><span class="tech">Ranking</span>
+        </div>
+        <h3 class="cname">PizzaClicker</h3>
+        <p class="cdesc">Construeix el teu imperi pizzer! Clicker addictiu amb sistema de nivells, PizzaCity, rankings mundials, atacs entre jugadors i guardada al núvol. Diversió sense límits a l'aula.</p>
+        <a href="https://pizzaclicker.vercel.app/" target="_blank" class="clink">Jugar ara <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3v6"/></svg></a>
+      </div>
+    </div>
+
+    <!-- PC FUTBOL -->
+    <div class="card reveal" data-c="joc">
+      <div class="thumb">
+        <div class="thumb-bg" style="background:linear-gradient(135deg,#134a10,#27ae60)"></div>
+        <span class="thumb-icon">⚽</span>
+      </div>
+      <span class="badge b-joc">Joc · Simulació</span>
+      <div class="cbody">
+        <div class="techs">
+          <span class="tech">JavaScript</span><span class="tech">Manager</span><span class="tech">Retro</span>
+        </div>
+        <h3 class="cname">PC Fútbol Manager</h3>
+        <p class="cdesc">Simulador de manager de futbol inspirat en el clàssic PC Fútbol. Gestiona plantilla, fitxatges, tàctiques, finances i estadis. Un homenatge retro amb tecnologia moderna.</p>
+        <a href="https://pcfutbol.vercel.app/" target="_blank" class="clink">Explorar projecte <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3v6"/></svg></a>
+      </div>
+    </div>
+
+    <!-- PADEL FRIENDS -->
+    <div class="card reveal" data-c="joc">
+      <div class="thumb">
+        <div class="thumb-bg" style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364)"></div>
+        <span class="thumb-icon">🏆</span>
+      </div>
+      <span class="badge b-joc">Esport</span>
+      <div class="cbody">
+        <div class="techs">
+          <span class="tech">TypeScript</span><span class="tech">Torneig</span>
+        </div>
+        <h3 class="cname">Padel Friends</h3>
+        <p class="cdesc">Organitza tornejos i partides de pàdel entre amics. Gestiona classificacions, resultats i calendaris de manera senzilla i elegant. Perfecte per als claustres esportius!</p>
+        <a href="https://padelfriends.vercel.app/" target="_blank" class="clink">Explorar projecte <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3v6"/></svg></a>
+      </div>
+    </div>
+
+    <!-- QUINTO -->
+    <div class="card reveal" data-c="joc">
+      <div class="thumb">
+        <div class="thumb-bg" style="background:linear-gradient(135deg,#4a0033,#7b2d8b,#9b59b6)"></div>
+        <span class="thumb-icon">🎄</span>
+      </div>
+      <span class="badge b-nadal">Especial Nadal</span>
+      <div class="cbody">
+        <div class="techs">
+          <span class="tech">HTML</span><span class="tech">Streaming</span><span class="tech">Nadal</span>
+        </div>
+        <h3 class="cname">Quinto de Nadal</h3>
+        <p class="cdesc">Joc de bingo nadalenc amb streaming en temps real. Un projecte festiu per connectar l'escola amb la màgia del Nadal a través de la tecnologia. Crea moments únics al claustre!</p>
+        <a href="https://quinto-coral.vercel.app/" target="_blank" class="clink">Explorar projecte <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H7M13 3v6"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="reveal" style="margin-top:2.5rem;text-align:center;max-width:580px;margin-left:auto;margin-right:auto;padding:1.8rem;background:var(--white);border-radius:1.3rem;border:1.5px dashed rgba(0,0,0,0.1)">
+    <p style="font-size:.88rem;color:var(--muted);line-height:1.7">🔒 <strong>Projectes privats:</strong> Halloween, Joc de Nadal i Joc — continguts educatius especials d'accés restringit per a l'escola.</p>
+  </div>
+</section>
+
+<!-- GITHUB -->
+<section id="gh">
+  <div class="gh-box reveal">
+    <div class="gh-icon">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="rgba(245,240,232,0.8)"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </div>
+    <h2>Tot el codi, obert a GitHub</h2>
+    <p>Tots els projectes públics estan disponibles al meu repositori. Codi obert, documentat i en constant evolució. Fes una ullada, fes fork o simplement inspira't per crear les teves pròpies eines educatives.</p>
+    <a href="https://github.com/tonimunoz-lgtm" target="_blank" class="gh-link">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      github.com/tonimunoz-lgtm
+    </a>
+  </div>
+</section>
+
+<!-- PHOTO TIP -->
+<section id="tip">
+  <div class="tip-grid">
+    <div class="reveal">
+      <span class="tip-eyebrow">Com afegir la teva foto</span>
+      <h2 class="tip-title">Integra la teva imatge de perfil de Google</h2>
+      <p class="tip-text">Vols que aparegui la teva foto animada (GIF) del Google al hero de la web? Aquí t'explico pas a pas com descarregar-la i enviar-me-la perquè la pugui integrar perfectament.</p>
+    </div>
+    <div class="reveal">
+      <ol class="tip-steps">
+        <li><span class="tn">1</span><div>Obre <strong>myaccount.google.com</strong> i inicia sessió amb el teu compte de Google.</div></li>
+        <li><span class="tn">2</span><div>Fes clic a la teva <strong>foto de perfil</strong> (cercle a dalt a la dreta) → "Gestionar el compte de Google".</div></li>
+        <li><span class="tn">3</span><div>A "Informació Personal", fes clic a la teva foto. Obre la imatge a nova pestanya i desa-la (<strong>clic dret → Desar imatge com...</strong>). Si és animada, l'URL acabarà en <strong>.gif</strong>.</div></li>
+        <li><span class="tn">4</span><div>Alternativament, obre les eines de desenvolupador del navegador (F12), ves a la pestanya <strong>Network</strong>, recarrega la pàgina i busca la teva foto per descarregar-la directament.</div></li>
+        <li><span class="tn">5</span><div><strong>Puja el fitxer aquí</strong> en un nou missatge i integraré la teva foto animada directament al hero de la web!</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo" style="color:var(--paper)">Toni<span style="color:var(--red)">.</span></a>
+  <p>© 2025 Toni Muñoz · Professor i Creador Digital</p>
+  <a href="https://github.com/tonimunoz-lgtm" target="_blank">GitHub →</a>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function toggleMenu(){document.getElementById('mob').classList.toggle('open')}
+
+function filter(cat, btn){
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    const show = cat === 'all' || card.dataset.c === cat;
+    card.style.display = show ? 'flex' : 'none';
+    if(show) card.style.gridColumn = (cat === 'all' && card.classList.contains('big')) ? 'span 2' : '';
+  });
+}
+</script>
+</body>
+</html>
