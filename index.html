@@ -2,7 +2,8 @@
 <html lang="ca">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f0e0d">
 <title>Toni Muñoz · Educació & Tecnologia</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +16,8 @@
   --shadow-lg:0 8px 48px rgba(0,0,0,0.14);
 }
 html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:var(--paper2)}
 ::-webkit-scrollbar-thumb{background:var(--muted);border-radius:3px}
@@ -156,28 +158,82 @@ footer a:hover{color:var(--paper)}
 .reveal.visible{opacity:1;transform:none}
 
 /* RESPONSIVE */
+/* TABLET */
 @media(max-width:960px){
-  #hero{grid-template-columns:1fr}
-  .hero-right{min-height:44vh}
-  .hero-left{padding:7rem 2rem 3rem}
+  #hero{grid-template-columns:1fr;min-height:auto}
+  .hero-right{min-height:50vw;max-height:480px}
+  .hero-left{padding:7rem 2.5rem 3rem}
   .about-grid{grid-template-columns:1fr;gap:2.5rem}
   .grid{grid-template-columns:1fr 1fr}
   .card.big{grid-column:span 2}
+  .tip-grid{grid-template-columns:1fr}
+  .stats-bar{gap:2.5rem}
 }
+
+/* MOBILE */
 @media(max-width:600px){
+  /* NAV */
   .nav-links{display:none}
   .hamburger{display:flex}
   nav{padding:.9rem 1.2rem}
-  .hero-left{padding:6rem 1.2rem 2rem}
-  .hero-title{font-size:2.8rem}
-  .stats-bar{gap:2rem;padding:2rem 1.5rem}
-  #about,#projects,#gh{padding:4rem 1.2rem}
-  .grid{grid-template-columns:1fr}
+
+  /* HERO */
+  #hero{grid-template-columns:1fr}
+  .hero-right{min-height:55vw}
+  .hero-left{padding:5.5rem 1.2rem 2rem}
+  .hero-title{font-size:clamp(2.4rem,10vw,3rem);line-height:.95}
+  .hero-eyebrow{font-size:.65rem;padding:.28rem .8rem}
+  .hero-sub{font-size:.92rem;max-width:100%}
+  .hero-ctas{gap:.7rem}
+  .btn-dark,.btn-ghost{padding:.78rem 1.6rem;font-size:.82rem}
+  .avatar-ring{width:min(200px,60%)}
+  .hero-dots{display:none}
+
+  /* STATS */
+  .stats-bar{gap:1.5rem;padding:1.8rem 1.2rem;flex-wrap:wrap;justify-content:center}
+  .stat-num{font-size:1.8rem}
+
+  /* ABOUT */
+  #about{padding:3.5rem 1.2rem}
+  .about-grid{gap:1.8rem}
+  .about-title{font-size:clamp(1.6rem,7vw,2.2rem)}
+  .about-quote{font-size:.95rem;padding:.8rem 1.1rem}
+  .about-cards{gap:.8rem}
+  .acard{padding:1.3rem}
+
+  /* PROJECTS */
+  #projects{padding:3.5rem 1.2rem}
+  .sec-title{font-size:clamp(1.8rem,8vw,2.4rem)}
+  .filter-bar{gap:.4rem}
+  .fbtn{padding:.38rem .9rem;font-size:.72rem}
+  .grid{grid-template-columns:1fr;gap:1rem}
   .card.big{grid-column:span 1}
-  .card.big .thumb{height:200px}
-  .about-grid{gap:2rem}
-  footer{flex-direction:column;text-align:center}
-  .avatar-ring{width:min(240px,70%)}
+  .card.big .thumb{height:190px}
+  .thumb{height:170px}
+  .thumb-icon{font-size:3.2rem}
+  .card.big .thumb-icon{font-size:3.8rem}
+  .cname{font-size:1.1rem}
+  .card.big .cname{font-size:1.2rem}
+  .cbody{padding:1.1rem}
+  .cdesc{font-size:.83rem}
+
+  /* GITHUB */
+  #gh{padding:3.5rem 1.2rem}
+  .gh-box{padding:2rem 1.5rem}
+  .gh-box h2{font-size:1.5rem}
+  .gh-link{padding:.78rem 1.6rem;font-size:.82rem}
+
+  /* FOOTER */
+  footer{flex-direction:column;text-align:center;padding:1.8rem 1.2rem;gap:.6rem}
+  footer p{font-size:.75rem}
+}
+
+/* EXTRA SMALL (iPhone SE, etc.) */
+@media(max-width:380px){
+  .hero-title{font-size:2.2rem}
+  .stats-bar{gap:1rem}
+  .stat-num{font-size:1.6rem}
+  .avatar-ring{width:min(170px,58%)}
 }
 </style>
 </head>
@@ -231,7 +287,7 @@ footer a:hover{color:var(--paper)}
 </section>
 
 <!-- STATS -->
-<div class="stats-bar">
+<div class="stats-bar" style="flex-wrap:wrap">
   <div style="text-align:center"><div class="stat-num" style="color:var(--paper)">11</div><div class="stat-label">Projectes creats</div></div>
   <div style="text-align:center"><div class="stat-num" style="color:var(--teal)">3+</div><div class="stat-label">Tecnologies</div></div>
   <div style="text-align:center"><div class="stat-num" style="color:var(--paper)">&#8734;</div><div class="stat-label">Alumnes impactats</div></div>
@@ -250,7 +306,7 @@ footer a:hover{color:var(--paper)}
       
       <div style="margin:1.8rem 0;padding:1.4rem 1.6rem;background:rgba(232,150,12,0.1);border:1px solid rgba(232,150,12,0.25);border-radius:1rem">
         <div style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem">&#9889; El punt d'inflexió</div>
-        <p style="font-size:.92rem;line-height:1.78;color:rgba(245,240,232,.78);font-weight:300">Durant anys, la manca de recursos de disseny va frenar la meva creativitat. Tenia les idees, tenia el codi, però el resultat final mai estava a l'altura. Amb l'explosió de la IA, tot va canviar: per fi vaig poder combinar anys d'experiència acumulada com a hobbyista amb eines que omplien exactament el buit que em faltava. El resultat? Projectes amb qualitat real, que per fi m'atreveixo a compartir amb el món.</p>
+        <p style="font-size:.9rem;line-height:1.78;color:rgba(245,240,232,.78);font-weight:300;word-break:break-word">Durant anys, la manca de recursos de disseny va frenar la meva creativitat. Tenia les idees, tenia el codi, però el resultat final mai estava a l'altura. Amb l'explosió de la IA, tot va canviar: per fi vaig poder combinar anys d'experiència acumulada com a hobbyista amb eines que omplien exactament el buit que em faltava. El resultat? Projectes amb qualitat real, que per fi m'atreveixo a compartir amb el món.</p>
       </div>
 <div class="skills">
         <span class="skill">JavaScript</span>
@@ -290,12 +346,12 @@ footer a:hover{color:var(--paper)}
     <h2 class="sec-title">Els meus <em>projectes</em></h2>
     <p class="sec-sub">Eines educatives construïdes amb codi, creativitat i moltes hores de passió docent</p>
   </div>
-  <div class="filter-bar reveal">
+  <div style="overflow-x:auto;padding-bottom:.3rem"><div class="filter-bar reveal" style="flex-wrap:nowrap;min-width:max-content;margin:0 auto 3rem">
     <button class="fbtn active" onclick="filter('all',this)">Tots</button>
     <button class="fbtn" onclick="filter('prof',this)">&#128104;&#8205;&#127979; Professors</button>
     <button class="fbtn" onclick="filter('alum',this)">&#127891; Alumnes</button>
     <button class="fbtn" onclick="filter('joc',this)">&#127918; Jocs</button>
-  </div>
+  </div></div>
   <div class="grid" id="grid">
 
     <div class="card big reveal" data-c="prof">
